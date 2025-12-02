@@ -1,0 +1,203 @@
+/* ====== Base Layout ====== */
+body {
+  font-family: system-ui, sans-serif;
+  background-color: #eee;
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+
+header,
+footer {
+  text-align: center;
+  padding: 1rem;
+}
+
+main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h3 {
+  margin: 0;
+}
+/* ====== Tabs ====== */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.tab-button {
+  padding: 0.5rem 1.2rem;
+  border: 1px solid #aaa;
+  width: 100px;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  background-color: #f8f8f8;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.tab-button.active {
+  background-color: #fff;
+  font-weight: 700;
+}
+
+/* ====== Tab content ====== */
+.tab-content {
+  display: none;
+  border: 1px solid #aaa;
+  border-radius: 0 6px 6px 6px;
+  padding: 1.5rem;
+  background-color: #fff;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ====== Form Styling ====== */
+
+.input-wrapper {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 4px;
+}
+
+input[type="text"],
+select,
+textarea {
+  width: -webkit-fill-available;
+  max-width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+textarea {
+  height: 350px;
+}
+
+button {
+  cursor: pointer;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  background-color: #fafafa;
+  transition: background-color 0.2s;
+}
+
+/* ====== Help Text (Instructions) ====== */
+.help-text {
+  font-size: 0.9rem;
+  background-color: #f5f5f5;
+  border-left: 3px solid #ccc;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  color: #333;
+}
+
+.help-text code {
+  background: #eee;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  font-family: monospace;
+}
+
+/* ====== Output Box ====== */
+#output,
+#discord-output {
+  background-color: #f7f7f7;
+  border: 1px solid #ccc;
+  padding: 1rem;
+  white-space: pre-wrap;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+/* ====== Example Output Classes (not for form UI) ======
+   You may eventually move these into AO3’s skin CSS if you want
+   to preview the actual text-bubble layout locally.
+======================================================= */
+
+/* “text” bubbles (sender, left side) */
+.text {
+  display: inline-block;
+  background-color: #e5e5ea;
+  color: #000;
+  border-radius: 18px;
+  padding: 8px 12px;
+  margin: 4px 0;
+  max-width: 75%;
+}
+
+/* ====== Header and Time Styling ====== */
+.header-container {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.header {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.time {
+  display: block;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 1rem;
+}
+
+.output-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.copy-message {
+  color: #007700;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.copy-message.visible {
+  opacity: 1;
+}
+
+.output-header-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: end;
+}
+
+/* Discord form bits */
+.dc-character {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.75rem;
+  background: #fafafa;
+  margin-bottom: 15px;
+}
+
+.dc-character legend {
+  font-weight: 600;
+  padding: 0 0.25rem;
+}
+
+.avatar-container {
+  width: 100%;
+  max-width: 100%;
+}
+
+.avatar-url {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 10px;
+  word-break: break-word;
+}

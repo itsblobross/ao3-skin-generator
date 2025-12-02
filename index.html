@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AO3 Skin Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>AO3 Skin Generator</h1>
+    </header>
+
+    <main>
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-button active" data-tab="texting">Texting</button>
+        <button class="tab-button" data-tab="discord">Discord</button>
+        <button class="tab-button" data-tab="avatars">Avatar URLs</button>
+      </div>
+
+      <!-- TEXTING TAB -->
+      <div class="tab-content active" id="texting">
+        <h2>Texting Skin Generator</h2>
+
+        <form id="texting-form">
+          <label>
+            Contact Name (This is the name that will appear at the top):<br />
+            <div class="input-wrapper">
+              <input type="text" id="contactName" placeholder="e.g. Bad Lay 🙄🤓" required />
+            </div>
+          </label>
+          <br /><br />
+
+          <label>
+            Sender Name (left side messages):<br />
+            <div class="input-wrapper">
+              <input type="text" id="sender" placeholder="e.g. Eris" required />
+            </div>
+          </label>
+          <br /><br />
+
+          <label>
+            Second Sender (optional for group chats, left side):<br />
+            <div class="input-wrapper"><input type="text" id="sender2" /></div>
+          </label>
+          <br /><br />
+
+          <label>
+            Receiver Name (right side messages--this is your POV character):<br />
+            <div class="input-wrapper">
+              <input type="text" id="receiver" placeholder="e.g. Nesta" required />
+            </div>
+          </label>
+          <br /><br />
+
+          <label>
+            Date:<br />
+            <div class="input-wrapper">
+              <input type="text" id="date" placeholder="e.g. Oct 20, 2025" />
+            </div>
+          </label>
+          <br /><br />
+
+          <label>
+            Message Color:<br />
+            <select id="messageColor">
+              <option value="blue">Blue</option>
+              <option value="green">Green</option>
+            </select>
+          </label>
+          <br /><br />
+
+          <label>
+            Messages:<br />
+            <div class="input-wrapper">
+              <textarea
+                id="messages"
+                rows="6"
+                cols="40"
+                placeholder="E.g. 
+Nesta: Heard you’re serving emotional damage
+Eris: I beg your pardon?"></textarea>
+            </div>
+          </label>
+          <p id="message-format-help" class="help-text">
+            Use this format for each line:<br />
+            <code>SenderName: message</code> or <code>ReceiverName: message</code><br /><br />
+            To include an image, write:<br />
+            <code>SenderName: [image url: "https://example.com/image.jpg"]</code><br />
+            or<br />
+            <code>ReceiverName: [image url: "https://example.com/image.jpg"]</code><br /><br />
+            To include a reaction, write:<br />
+            <code>reaction: Nesta reacted ♥️ to a message</code>
+          </p>
+          <br />
+
+          <button type="submit">Generate</button>
+        </form>
+
+        <div class="output-header-container">
+          <h3>Output:</h3>
+          <div class="output-controls">
+            <span id="copyMessage" class="copy-message"></span>
+            <button id="copyButton" type="button">Copy to Clipboard</button>
+          </div>
+        </div>
+        <pre id="output"></pre>
+      </div>
+
+      <!-- DISCORD TAB -->
+      <div class="tab-content" id="discord">
+        <h2>Discord Skin Generator</h2>
+
+        <form id="discord-form">
+          <label>
+            Channel Name(or character name for DMs):<br />
+            <input type="text" id="dcChannel" required />
+          </label>
+          <br /><br />
+
+          <label>
+            Date:<br />
+            <input type="text" id="dcDate" placeholder="e.g. Oct 20, 2025" />
+          </label>
+          <br /><br />
+
+          <label>
+            Start Time(generator will increment timestamps from this time):<br />
+            <input type="text" id="dcStartTime" placeholder="e.g. 9:36 AM" />
+          </label>
+          <br /><br />
+
+          <!-- Dynamic characters container -->
+          <div id="dcCharacters"></div>
+
+          <div class="dc-controls">
+            <button type="button" id="addCharacterButton">+ Add Character</button>
+          </div>
+
+          <br />
+
+          <label>
+            Messages:<br />
+            <textarea
+              id="dcMessages"
+              rows="8"
+              cols="40"
+              placeholder="E.g.
+Eris: hello everyone
+Helion: hello
+mod action: Eris has muted Helion"></textarea>
+          </label>
+          <p id="message-format-help" class="help-text">
+            Use this format for each line:<br />
+            <code>SenderName: message</code> or <code>ReceiverName: message</code><br /><br />
+            To include an image, write:<br />
+            <code>SenderName: [image url: "https://example.com/image.jpg"]</code><br /><br />
+            To include a reaction, write:<br />
+            <code>reaction: Nesta reacted ♥️ to a message</code><br /><br />
+            For server actions like muting or removing from server use<br />
+            <code>mod action: Eris has muted Helion</code><br /><br />
+            For reactions to messages enter them like this immediately following the message they
+            should be attached to.<br />
+            <code>reactions: [🙄 1]</code><br /><br />
+            If you want to incorporate bold or italics then you can wrap the message with html em
+            (italic) or strong (bold) tags as needed in your message text like so:<br /><br />
+            <code>Eris: message with &lt;em&gt;italics&lt;/em&gt;</code><br />
+            <code>Nesta: message with &lt;strong&gt;bold&lt;/strong&gt;</code>
+          </p>
+
+          <button type="submit">Generate!</button>
+        </form>
+
+        <div class="output-header-container">
+          <h3>Output:</h3>
+          <div class="copy-row">
+            <button id="dcCopyButton" type="button">Copy Discord HTML</button>
+            <span id="dcCopyMessage" class="copy-feedback" aria-live="polite"></span>
+          </div>
+        </div>
+        <pre id="discord-output"></pre>
+      </div>
+      <div class="tab-content" id="avatars">
+        <h2>Profile pic urls</h2>
+        <div class="avatar-container">
+          <p class="avatar-url">
+            <strong>Eris:</strong
+            >https://64.media.tumblr.com/1f4162451063dabc4caca088b86f631d/20ba954334fd6b1e-20/s400x600/e463577e55cb1b887bce7b1a9964d9a66ec61270.pnj
+          </p>
+          <br />
+          <p class="avatar-url">
+            <strong>Nesta:</strong
+            >https://64.media.tumblr.com/090ba918935c7cea807ccedd89532c2a/aeee9590c4add6a4-70/s540x810/e2e0e9c4a5967d0386765a88fe5be702454cbb56.pnj
+          </p>
+          <br />
+          <p class="avatar-url">
+            <strong>Lucien:</strong
+            >https://64.media.tumblr.com/fde8b43e75890c7abc932f880e75fa9f/20ba954334fd6b1e-d5/s400x600/8268ffdc7e78c2d897c298c5df036f6f0a1afea8.pnj
+          </p>
+          <br />
+          <p class="avatar-url">
+            <strong>Elain:</strong
+            >https://64.media.tumblr.com/635e3b21e53305a7babb76f12fa898eb/20ba954334fd6b1e-46/s400x600/229061418acc63e6e8109cc238733f36e3d793ba.pnj
+          </p>
+          <br />
+          <p class="avatar-url">
+            <strong>Feyre:</strong
+            >https://64.media.tumblr.com/b9b773b8df3b2dd0e263db9fb0bf4caf/aeee9590c4add6a4-dc/s540x810/021ec401c755ffeb0756d7ae732a6b3f9aa87d36.pnj
+          </p>
+          <br />
+          <p class="avatar-url">
+            <strong>Helene:</strong
+            >https://64.media.tumblr.com/22496463f707f1efa070076064619cd4/20ba954334fd6b1e-38/s400x600/649c6a4d00f008e52869a588ec47e84801a08f4d.pnj
+          </p>
+          <br />
+          <p class="avatar-url">
+            <strong>Helion:</strong
+            >https://64.media.tumblr.com/3602bbf9ad4ab93d2c0eb80264d237b8/20ba954334fd6b1e-a3/s400x600/a79e935c5aeaadcec38728bc64d874387ddad155.pnj
+          </p>
+          <br />
+          <p class="avatar-url">
+            <strong>Bran:</strong
+            >https://64.media.tumblr.com/4a3da717262a18d6cdb964293f2002a6/20ba954334fd6b1e-47/s540x810/0d24dd16cca684e162526b44e54f3d016122994d.pnj
+          </p>
+          <br />
+          <p class="avatar-url">
+            <strong>Damien:</strong
+            >https://64.media.tumblr.com/72a6f4b855ea8547c06ce224656e88b7/20ba954334fd6b1e-fd/s540x810/c9442d9f28e64fb2f771ed3c70cb38cd2e614013.pnj
+          </p>
+          <br />
+          <p class="avatar-url">
+            <strong>Caspien:</strong
+            >https://64.media.tumblr.com/d013d53136e4599587c83f7d17445a56/20ba954334fd6b1e-99/s400x600/8b69757d3a30655c72157f8a0b9ad3f5bd2c6af1.pnj
+          </p>
+          <br />
+          <p class="avatar-url">
+            <strong>Jurian:</strong
+            >https://64.media.tumblr.com/2f1d956d753666dc3d4d8641a73f55e6/aeee9590c4add6a4-9d/s540x810/a7921ab263300542650db7629a2371bf63086078.pnj
+          </p>
+          <br />
+          <p class="avatar-url">
+            <strong>Vassa:</strong
+            >https://64.media.tumblr.com/2cca8eea504b0974def2cb195dc3c84e/aeee9590c4add6a4-59/s540x810/93bd31227f6b338b26c80f5cd20bad962a7c82c4.pnj
+          </p>
+          <br />
+          <p class="avatar-url">
+            <strong>Nuala:</strong
+            >https://64.media.tumblr.com/65cf060346fe569ee1beca26647d3f57/aeee9590c4add6a4-c3/s540x810/b77c3f88c494f76d881c21ade048fdb01628a87d.pnj
+          </p>
+          <br />
+          <p class="avatar-url">
+            <strong>Cerridwen:</strong
+            >https://64.media.tumblr.com/903f5961f0cbe2fbbecb352ac91e2844/aeee9590c4add6a4-64/s540x810/dcd781bbbed59f1427b3daa92f97f607939494bf.pnj
+          </p>
+          <br />
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <small>Made by Blob Ross</small>
+    </footer>
+
+    <!-- Link to JS -->
+    <script src="discord-html-generator.js"></script>
+  </body>
+</html>
